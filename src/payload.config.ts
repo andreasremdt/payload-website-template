@@ -1,35 +1,61 @@
-// storage-adapter-import-placeholder
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { de } from '@payloadcms/translations/languages/de'
+import { en } from '@payloadcms/translations/languages/en'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
-import sharp from 'sharp'
 
-import { Users } from './collections/Users'
-import { Media } from './collections/Media'
+import users from './payload/collections/users'
+import media from './payload/collections/media'
+import pages from './payload/collections/pages'
+import messages from './payload/collections/messages'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
   admin: {
-    user: Users.slug,
+    user: users.slug,
     importMap: {
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [users, media, pages, messages],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret: process.env.PAYLOAD_SECRET,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: mongooseAdapter({
-    url: process.env.DATABASE_URI || '',
+    url: process.env.DATABASE_URI,
+    connectOptions: {
+      dbName: process.env.DATABASE_NAME,
+      appName: process.env.DATABASE_APP_NAME,
+      retryWrites: true,
+      writeConcern: {
+        w: 'majority',
+      },
+    },
   }),
-  sharp,
-  plugins: [
-    // storage-adapter-placeholder
-  ],
+  email: nodemailerAdapter({
+    defaultFromAddress: 'no-reply@regio-lions.com',
+    defaultFromName: 'Regio Lions',
+    transportOptions: {
+      host: process.env.EMAIL_SMTP_HOST,
+      port: 587,
+      auth: {
+        user: process.env.EMAIL_SMTP_USER,
+        pass: process.env.EMAIL_SMTP_PASSWORD,
+      },
+    },
+  }),
+  graphQL: {
+    disable: true,
+  },
+  i18n: {
+    supportedLanguages: { de, en },
+    fallbackLanguage: 'de',
+  },
 })
