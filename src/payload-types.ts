@@ -177,13 +177,23 @@ export interface Media {
  */
 export interface Page {
   id: string;
+  /**
+   * Der Titel wird nur für Payload CMS verwendet und taucht nicht auf der Seite selbst auf.
+   */
   title: string;
-  description: string;
   /**
    * Der Slug wird verwendet, um die Seite im Browser zu identifizieren.
    */
   slug: string;
   content?: (RichTextBlock | ContactFormBlock)[] | null;
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -373,13 +383,19 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
-  description?: T;
   slug?: T;
   content?:
     | T
     | {
         richText?: T | RichTextBlockSelect<T>;
         contactForm?: T | ContactFormBlockSelect<T>;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
       };
   updatedAt?: T;
   createdAt?: T;

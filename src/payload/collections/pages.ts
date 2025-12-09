@@ -13,32 +13,51 @@ const pages: CollectionConfig = {
   },
   fields: [
     {
-      name: 'title',
-      label: 'Titel',
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'description',
-      label: 'Beschreibung',
-      type: 'textarea',
-      required: true,
-    },
-    {
-      name: 'slug',
-      label: 'Slug',
-      type: 'text',
-      required: true,
-      admin: {
-        position: 'sidebar',
-        description: 'Der Slug wird verwendet, um die Seite im Browser zu identifizieren.',
-      },
-    },
-    {
-      name: 'content',
-      label: 'Inhalt',
-      type: 'blocks',
-      blocks: [richText, contactForm],
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Allgemein',
+          fields: [
+            {
+              type: 'group',
+              label: 'Allgemein',
+              fields: [
+                {
+                  name: 'title',
+                  label: 'Titel',
+                  type: 'text',
+                  required: true,
+                  admin: {
+                    description:
+                      'Der Titel wird nur für Payload CMS verwendet und taucht nicht auf der Seite selbst auf.',
+                  },
+                },
+                {
+                  name: 'slug',
+                  label: 'Slug',
+                  type: 'text',
+                  required: true,
+                  admin: {
+                    description:
+                      'Der Slug wird verwendet, um die Seite im Browser zu identifizieren.',
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Elemente',
+          fields: [
+            {
+              name: 'content',
+              type: 'blocks',
+              label: 'Elemente',
+              blocks: [richText, contactForm],
+            },
+          ],
+        },
+      ],
     },
   ],
 }
