@@ -14,6 +14,9 @@ importers:
       '@payloadcms/email-nodemailer':
         specifier: ^3.68.0
         version: 3.68.0(payload@3.68.0(graphql@16.12.0)(typescript@5.9.3))
+      '@payloadcms/live-preview-react':
+        specifier: ^3.68.0
+        version: 3.68.0(react-dom@19.2.1(react@19.2.1))(react@19.2.1)
       '@payloadcms/next':
         specifier: ^3.68.0
         version: 3.68.0(@types/react@19.2.7)(graphql@16.12.0)(monaco-editor@0.55.1)(next@15.4.8(@playwright/test@1.56.1)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(payload@3.68.0(graphql@16.12.0)(typescript@5.9.3))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(typescript@5.9.3)
@@ -806,6 +809,15 @@ packages:
     peerDependencies:
       graphql: ^16.8.1
       payload: 3.68.0
+
+  '@payloadcms/live-preview-react@3.68.0':
+    resolution: {integrity: sha512-fDGAuzJSr3Q1DFRxUqD0MVDv9+ARkGd1g8m3VZvY0JWvmKWHmApCQiq1ta9CprixgAYLz1tf917agi+Jjoryaw==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.1 || ^19.1.2 || ^19.2.1
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.1 || ^19.1.2 || ^19.2.1
+
+  '@payloadcms/live-preview@3.68.0':
+    resolution: {integrity: sha512-DhrA0tIT/ZiNpzgOZsRkz9eDCN89hH4rDsNi4TVpHwj9IPMqQqJL6zOfR/o3pHqSqUZJvZCexBfN4D5ICJDk/Q==}
 
   '@payloadcms/next@3.68.0':
     resolution: {integrity: sha512-0nlfdHbYL1lLK0pcEj5TofTcaWu/r3GcGanqeXfyIZLfaKbRCnUUJKdyj41ctPs80tRWK8F/9tMjQ8rfg//xjA==}
@@ -3958,6 +3970,14 @@ snapshots:
       tsx: 4.20.6
     transitivePeerDependencies:
       - typescript
+
+  '@payloadcms/live-preview-react@3.68.0(react-dom@19.2.1(react@19.2.1))(react@19.2.1)':
+    dependencies:
+      '@payloadcms/live-preview': 3.68.0
+      react: 19.2.1
+      react-dom: 19.2.1(react@19.2.1)
+
+  '@payloadcms/live-preview@3.68.0': {}
 
   '@payloadcms/next@3.68.0(@types/react@19.2.7)(graphql@16.12.0)(monaco-editor@0.55.1)(next@15.4.8(@playwright/test@1.56.1)(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(sass@1.77.4))(payload@3.68.0(graphql@16.12.0)(typescript@5.9.3))(react-dom@19.2.1(react@19.2.1))(react@19.2.1)(typescript@5.9.3)':
     dependencies:

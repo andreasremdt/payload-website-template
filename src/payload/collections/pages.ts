@@ -1,11 +1,27 @@
 import type { CollectionConfig } from 'payload'
 import richText from '../blocks/rich-text'
 import contactForm from '../blocks/contact-form'
+import { generatePreviewPath, revalidateDelete, revalidatePage } from '@/lib/live-preview'
 
 const pages: CollectionConfig = {
   slug: 'pages',
   admin: {
     useAsTitle: 'title',
+    livePreview: {
+      url: ({ data, req }) =>
+        generatePreviewPath({
+          slug: typeof data?.slug === 'string' ? data.slug : '',
+          collection: 'pages',
+          req,
+        }),
+    },
+  },
+  hooks: {
+    afterChange: [revalidatePage],
+    afterDelete: [revalidateDelete],
+  },
+  versions: {
+    drafts: true,
   },
   labels: {
     singular: 'Seite',
