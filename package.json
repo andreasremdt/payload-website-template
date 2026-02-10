@@ -20,7 +20,7 @@
     "@payloadcms/richtext-lexical": "^3.68.0",
     "@payloadcms/translations": "^3.68.0",
     "@payloadcms/ui": "^3.68.0",
-    "@tanstack/react-form": "^1.27.0",
+    "@tanstack/react-form": "^1.28.0",
     "clsx": "^2.1.1",
     "next": "^15.4.8",
     "payload": "^3.68.0",
